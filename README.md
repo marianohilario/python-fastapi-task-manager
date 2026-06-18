@@ -34,6 +34,8 @@ Python Backend (port 8080)
 
 ### 1. Start Python Backend (Data Source)
 
+**Note:** Use Python 3.13 if your default version is 3.14 — replace `python` with `python3.13` in the commands below.
+
 ```bash
 cd python-backend
 python -m venv .venv
@@ -71,7 +73,9 @@ The React frontend will run on `http://localhost:5173` and calls the Node.js bac
 ## Project Overview
 
 ### Python Backend (Data Source)
+
 A FastAPI server that:
+
 - Serves as the primary data source
 - Stores users and tasks in-memory
 - Exposes REST endpoints (`/api/users`, `/api/tasks`, `/api/stats`)
@@ -79,9 +83,11 @@ A FastAPI server that:
 - Uses a thread-safe in-memory data store
 
 ### Node.js Backend (API Gateway)
+
 Same as other tests: proxies frontend requests to the Python backend.
 
 ### React Frontend
+
 Same UI as other tests: shows users, tasks, stats, and health.
 
 ## Test Requirements

@@ -17,6 +17,7 @@ Python Backend (port 8080) – Data Source
 ## Current State
 
 The project is set up with:
+
 - **Python Backend**: FastAPI server serving users and tasks data
 - **Node.js Backend**: API gateway that proxies requests to the Python backend
 - **React Frontend**: UI that displays data from Node.js backend
@@ -27,7 +28,7 @@ The project is set up with:
 
 1. **Fork/Clone the repository** (or use the provided `python-test/` folder)
 2. **Set up the development environment**
-   - Ensure Python 3.9+ is installed
+   - Ensure Python 3.9–3.13 is installed (Python 3.14 is not yet supported by pydantic 2.9.2)Ensure Python 3.9+ is installed
    - Ensure Node.js 16+ is installed
    - Install dependencies for Python, Node.js, and React
 3. **Run all three services (inside `python-test/`)**
@@ -45,6 +46,7 @@ The project is set up with:
 **Task**: Implement a POST endpoint in the Python backend to create new users.
 
 **Requirements**:
+
 - Add `POST /api/users` endpoint in `python-backend/app/main.py`
 - Accept JSON body with: `name`, `email`, `role`
 - Validate all fields are present and non-empty
@@ -54,6 +56,7 @@ The project is set up with:
 - Handle errors appropriately (400 for validation, 500 for server errors)
 
 **Expected Behavior**:
+
 - Successfully create users via API
 - New users should appear in the GET `/api/users` response
 - Invalid requests should return appropriate error messages
@@ -63,6 +66,7 @@ The project is set up with:
 **Task**: Implement a POST endpoint in the Python backend to create new tasks.
 
 **Requirements**:
+
 - Add `POST /api/tasks` endpoint
 - Accept JSON body with: `title`, `status`, `userId`
 - Validate all fields are present
@@ -73,6 +77,7 @@ The project is set up with:
 - Handle errors appropriately
 
 **Expected Behavior**:
+
 - Successfully create tasks via API
 - New tasks should appear in the GET `/api/tasks` response
 - Invalid `userId` should return 400 error
@@ -83,6 +88,7 @@ The project is set up with:
 **Task**: Implement a PUT endpoint to update existing tasks.
 
 **Requirements**:
+
 - Add `PUT /api/tasks/{id}` endpoint
 - Accept JSON body with optional fields: `title`, `status`, `userId`
 - Update only provided fields (partial updates)
@@ -93,6 +99,7 @@ The project is set up with:
 - Handle errors appropriately
 
 **Expected Behavior**:
+
 - Successfully update task fields
 - Partial updates work correctly
 - Non-existent task IDs return 404
@@ -102,6 +109,7 @@ The project is set up with:
 **Task**: Add structured logging for all HTTP requests in the Python backend.
 
 **Requirements**:
+
 - Log all incoming requests with:
   - HTTP method
   - Request path
@@ -112,6 +120,7 @@ The project is set up with:
 - Log errors with appropriate detail
 
 **Expected Behavior**:
+
 - All API requests are logged to console
 - Logs are readable and informative
 - Error logs include relevant context
@@ -119,6 +128,7 @@ The project is set up with:
 ### Phase 3: Advanced Requirements (2–3 hours, Optional)
 
 You can adapt the Python/Java advanced requirements to Python if you have time:
+
 - Persistence (e.g., SQLite, Postgres, or JSON file)
 - Caching
 - Validation middleware
